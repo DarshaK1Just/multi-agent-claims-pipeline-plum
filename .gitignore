@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+.pytest_cache/
+.streamlit/secrets.toml
+EVAL_REPORT.json
+uploads/
+*.egg-info/
+.DS_Store
+
+# extra safety
+*.log
+assets/samples/*.png
