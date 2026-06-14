@@ -53,6 +53,15 @@ class LLMClient:
         self.s = settings or get_settings()
 
     def _chat(self, model: str) -> ChatOpenAI:
+        # Route Gemini models directly to Google's OpenAI-compatible endpoint
+        if model.startswith("gemini-") and self.s.google_api_key:
+            return ChatOpenAI(
+                model=model,
+                api_key=self.s.google_api_key,
+                base_url=self.s.google_gemini_base_url,
+                timeout=self.s.llm_timeout_seconds,
+                max_retries=0,
+            )
         return ChatOpenAI(
             model=model,
             api_key=self.s.openrouter_api_key,

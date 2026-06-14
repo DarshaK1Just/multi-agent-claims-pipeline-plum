@@ -7,13 +7,19 @@ pipeline in-process (no separate API needed). Theme is locked in
 from __future__ import annotations
 
 import base64
+import os
 import sys
 from pathlib import Path
 
 import streamlit as st
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+
+# Streamlit Cloud: copy secrets into os.environ so pydantic-settings picks them up
+for _k, _v in st.secrets.items():
+    if isinstance(_v, str):
+        os.environ.setdefault(_k.upper(), _v)
 
 from claims import store                                          # noqa: E402
 from claims.config import get_settings                            # noqa: E402
