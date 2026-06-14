@@ -1,17 +1,14 @@
-# Locked, branded theme — guarantees readable contrast regardless of the
-# viewer's OS dark/light setting (fixes the white-on-white issue).
 [theme]
-base = "light"
 primaryColor = "#6D28D9"
-backgroundColor = "#F6F7FB"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F172A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F8F7FD"
+textColor = "#1E1B2E"
 font = "sans serif"
 
 [server]
 headless = true
+enableXsrfProtection = false
 enableCORS = false
-enableXsrfProtection = true
 
-[browser]
-gatherUsageStats = false
+[logger]
+level = "warning"
