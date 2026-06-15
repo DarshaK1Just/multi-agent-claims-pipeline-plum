@@ -8,6 +8,9 @@ decision is *derived* — so any outcome can be reconstructed exactly.
 
 > Runs end-to-end on a **100% free stack**. **25/25 tests pass · 12/12 eval cases match.**
 
+Streamlit Live App:
+https://multi-agent-claims-pipeline-plum-hnmaxsq3slqig9hxpjzjxu.streamlit.app/
+
 ---
 
 ## Package contents (single root)
